@@ -772,8 +772,8 @@ function updatePhysics(dt) {
     // Steering
     let steerInput = 0;
 
-    if (left) steerInput += 1;
-    if (right) steerInput -= 1;
+    if (left) steerInput -= 1;
+    if (right) steerInput += 1;
 
     const steerStrength = Math.min(
         Math.abs(state.speed) / 45,
