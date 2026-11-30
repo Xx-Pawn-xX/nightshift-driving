@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGHTSHIFT | Driving Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="game-container"></div>
+
+    <!-- Top HUD -->
+    <div id="hud">
+
+        <div class="top-bar">
+            <div class="brand">
+                <span class="brand-icon">N</span>
+                <div>
+                    <div class="brand-name">NIGHTSHIFT</div>
+                    <div class="brand-sub">DRIVING EXPERIENCE</div>
+                </div>
+            </div>
+
+            <div class="top-center">
+                <div class="status-dot"></div>
+                <span>FREE DRIVE</span>
+            </div>
+
+            <button id="pause-btn" class="icon-button">Ⅱ</button>
+        </div>
+
+        <!-- Left information -->
+        <div class="left-panel">
+            <div class="panel-label">VEHICLE STATUS</div>
+
+            <div class="vehicle-name">APEX R</div>
+            <div class="vehicle-class">SPORTS COUPE / AWD</div>
+
+            <div class="separator"></div>
+
+            <div class="stat-row">
+                <span>ENGINE</span>
+                <span id="engine-status">READY</span>
+            </div>
+
+            <div class="stat-row">
+                <span>DRIVE MODE</span>
+                <span>SPORT</span>
+            </div>
+
+            <div class="stat-row">
+                <span>DISTANCE</span>
+                <span id="distance">0.00 KM</span>
+            </div>
+
+            <div class="stat-row">
+                <span>BEST SPEED</span>
+                <span id="best-speed">0 KM/H</span>
+            </div>
+        </div>
+
+        <!-- Bottom driving HUD -->
+        <div class="driving-hud">
+
+            <div class="speed-section">
+                <div class="speed-label">CURRENT SPEED</div>
+                <div class="speed-display">
+                    <span id="speed">000</span>
+                    <span class="speed-unit">KM/H</span>
+                </div>
+                <div class="speed-bar">
+                    <div id="speed-fill"></div>
+                </div>
+            </div>
+
+            <div class="gear-section">
+                <div class="gear-label">GEAR</div>
+                <div id="gear">N</div>
+                <div id="gear-mode">SPORT</div>
+            </div>
+
+            <div class="rpm-section">
+                <div class="rpm-header">
+                    <span>ENGINE RPM</span>
+                    <span id="rpm-number">0000</span>
+                </div>
+                <div class="rpm-bar">
+                    <div id="rpm-fill"></div>
+                </div>
+
+                <div class="rpm-scale">
+                    <span>0</span>
+                    <span>2</span>
+                    <span>4</span>
+                    <span>6</span>
+                    <span>8</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Nitro -->
+        <div class="nitro-panel">
+            <div class="nitro-header">
+                <span>NITROUS</span>
+                <span id="nitro-percent">100%</span>
+            </div>
+            <div class="nitro-bar">
+                <div id="nitro-fill"></div>
+            </div>
+            <div class="nitro-hint">HOLD SHIFT TO BOOST</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-hint">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</span>
+            <span><kbd>SPACE</kbd> DRIFT</span>
+            <span><kbd>SHIFT</kbd> NITRO</span>
+            <span><kbd>C</kbd> CAMERA</span>
+        </div>
+
+    </div>
+
+    <!-- Start screen -->
+    <div id="start-screen" class="screen">
+        <div class="start-content">
+            <div class="eyebrow">OPEN WORLD / ARCADE DRIVING</div>
+            <h1>NIGHT<span>SHIFT</span></h1>
+            <p class="start-description">
+                Leave the ordinary behind.
+                Find your speed.
+            </p>
+
+            <button id="start-btn" class="main-button">
+                START ENGINE <span>→</span>
+            </button>
+
+            <div class="start-footer">
+                <span>VERSION 1.0</span>
+                <span>APEX R / 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause screen -->
+    <div id="pause-screen" class="screen hidden">
+        <div class="pause-card">
+            <div class="eyebrow">NIGHTSHIFT / SYSTEM</div>
+            <h2>PAUSED</h2>
+            <p>Take a breath. The road isn't going anywhere.</p>
+
+            <button id="resume-btn" class="main-button">
+                RESUME DRIVING →
+            </button>
+
+            <button id="restart-btn" class="secondary-button">
+                RESTART DRIVE
+            </button>
+
+            <div class="pause-tip">PRESS ESC TO RESUME</div>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loading" class="loading">
+        INITIALIZING ENGINE...
+    </div>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>
