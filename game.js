@@ -761,11 +761,11 @@ function updatePhysics(dt) {
     );
 
     // Maximum speed
-    const maxSpeed = nitro ? 340 : state.maxSpeed;
+    const maxSpeed = nitro ? 497 : state.maxSpeed;
 
     state.speed = THREE.MathUtils.clamp(
         state.speed,
-        -45,
+        -79,
         maxSpeed
     );
 
