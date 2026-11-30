@@ -1,0 +1,563 @@
+
+:root {
+    --cyan: #00e5ff;
+    --blue: #008cff;
+    --white: #f4f8ff;
+    --muted: #8d9baa;
+    --panel: rgba(8, 15, 25, 0.76);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #080e18;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    user-select: none;
+}
+
+#game-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+#game-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#hud {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* TOP BAR */
+
+.top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 85px;
+    padding: 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(
+        180deg,
+        rgba(3, 8, 15, .86),
+        transparent
+    );
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    display: grid;
+    place-items: center;
+    font-family: 'Orbitron';
+    font-weight: 900;
+    font-size: 23px;
+    transform: skew(-8deg);
+}
+
+.brand-name {
+    font-family: 'Orbitron';
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+.brand-sub {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.top-center {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d3e2ef;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.icon-button {
+    pointer-events: auto;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(0,0,0,.4);
+    color: white;
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+    border-radius: 8px;
+}
+
+/* LEFT PANEL */
+
+.left-panel {
+    position: absolute;
+    top: 120px;
+    left: 42px;
+    width: 215px;
+    padding: 19px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    backdrop-filter: blur(15px);
+}
+
+.panel-label,
+.eyebrow {
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+}
+
+.vehicle-name {
+    font-family: 'Orbitron';
+    font-size: 23px;
+    font-weight: 800;
+    margin-top: 17px;
+}
+
+.vehicle-class {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.separator {
+    height: 1px;
+    background: rgba(255,255,255,.12);
+    margin: 17px 0;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    margin: 13px 0;
+    letter-spacing: .5px;
+}
+
+.stat-row span:first-child {
+    color: var(--muted);
+}
+
+.stat-row span:last-child {
+    color: white;
+    font-weight: 700;
+}
+
+/* SPEED HUD */
+
+.driving-hud {
+    position: absolute;
+    bottom: 43px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 38px;
+    padding: 20px 28px;
+    background: linear-gradient(
+        135deg,
+        rgba(4, 12, 23, .91),
+        rgba(12, 25, 39, .79)
+    );
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 13px;
+    backdrop-filter: blur(18px);
+    min-width: 470px;
+}
+
+.speed-section {
+    min-width: 135px;
+}
+
+.speed-label,
+.gear-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.speed-display {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+#speed {
+    font-family: 'Orbitron';
+    font-size: 53px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -3px;
+}
+
+.speed-unit {
+    font-size: 9px;
+    color: var(--cyan);
+    letter-spacing: 1px;
+}
+
+.speed-bar,
+.rpm-bar,
+.nitro-bar {
+    height: 4px;
+    background: rgba(255,255,255,.13);
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.speed-bar {
+    margin-top: 12px;
+}
+
+#speed-fill,
+#rpm-fill,
+#nitro-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+    transition: width .1s linear;
+}
+
+.gear-section {
+    text-align: center;
+    min-width: 47px;
+}
+
+#gear {
+    font-family: 'Orbitron';
+    font-size: 37px;
+    font-weight: 800;
+    color: var(--cyan);
+}
+
+#gear-mode {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.rpm-section {
+    width: 145px;
+}
+
+.rpm-header,
+.nitro-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 11px;
+}
+
+#rpm-number {
+    font-family: 'Orbitron';
+    color: var(--cyan);
+}
+
+.rpm-scale {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 8px;
+    margin-top: 7px;
+}
+
+/* NITRO */
+
+.nitro-panel {
+    position: absolute;
+    bottom: 52px;
+    right: 42px;
+    width: 165px;
+    padding: 15px;
+    background: var(--panel);
+    border: 1px solid rgba(0,229,255,.25);
+    border-radius: 9px;
+    backdrop-filter: blur(12px);
+}
+
+.nitro-header {
+    font-weight: 700;
+}
+
+#nitro-percent {
+    color: var(--cyan);
+}
+
+.nitro-bar {
+    height: 6px;
+}
+
+#nitro-fill {
+    width: 100%;
+    background: linear-gradient(90deg, #008cff, #00f5ff);
+}
+
+.nitro-hint {
+    font-size: 7px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+/* CONTROLS */
+
+.controls-hint {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 17px;
+    white-space: nowrap;
+    color: rgba(255,255,255,.65);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+kbd {
+    display: inline-block;
+    padding: 4px 6px;
+    margin-right: 3px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 3px;
+    color: white;
+    font-size: 8px;
+}
+
+/* SCREENS */
+
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(3,8,16,.48);
+    backdrop-filter: blur(4px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.start-content {
+    width: min(650px, 90%);
+    text-align: center;
+}
+
+.start-content h1 {
+    font-family: 'Orbitron';
+    font-size: clamp(48px, 10vw, 105px);
+    font-weight: 900;
+    letter-spacing: 7px;
+    margin-top: 22px;
+    text-shadow: 0 0 35px rgba(0,229,255,.25);
+}
+
+.start-content h1 span {
+    color: var(--cyan);
+}
+
+.start-description {
+    color: #b7c5d3;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 18px 0 35px;
+}
+
+.main-button {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    min-width: 235px;
+    padding: 17px 24px;
+    color: #00131c;
+    background: var(--cyan);
+    border: none;
+    border-radius: 5px;
+    font-family: 'Orbitron';
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.main-button:hover {
+    background: white;
+    box-shadow: 0 0 30px rgba(0,229,255,.45);
+    transform: translateY(-2px);
+}
+
+.start-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #81909f;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 90px;
+}
+
+.pause-card {
+    width: min(400px, 90%);
+    padding: 40px;
+    background: rgba(6,15,27,.95);
+    border: 1px solid rgba(0,229,255,.25);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.pause-card h2 {
+    font-family: 'Orbitron';
+    font-size: 39px;
+    margin: 20px 0 10px;
+}
+
+.pause-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.pause-card .main-button {
+    width: 100%;
+}
+
+.secondary-button {
+    pointer-events: auto;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    border-radius: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.secondary-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.pause-tip {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+.loading {
+    position: fixed;
+    z-index: 10;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--cyan);
+    font-family: 'Orbitron';
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 700px) {
+    .top-bar {
+        padding: 0 15px;
+    }
+
+    .left-panel {
+        top: 95px;
+        left: 12px;
+        width: 170px;
+        padding: 12px;
+    }
+
+    .driving-hud {
+        bottom: 65px;
+        min-width: 0;
+        width: calc(100% - 24px);
+        justify-content: space-between;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    #speed {
+        font-size: 40px;
+    }
+
+    .rpm-section {
+        width: 85px;
+    }
+
+    .nitro-panel {
+        right: 12px;
+        bottom: 225px;
+        width: 130px;
+    }
+
+    .controls-hint {
+        gap: 5px;
+        font-size: 6px;
+        bottom: 15px;
+    }
+
+    kbd {
+        padding: 3px;
+        font-size: 6px;
+    }
+
+    .top-center {
+        display: none;
+    }
+}
